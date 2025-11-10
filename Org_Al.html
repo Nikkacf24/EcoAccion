@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💚 Aliados Ambientales en Hidalgo | EcoAcción</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #1e8449; 
+            --color-secondary: #2ecc71; 
+            --color-text: #333;
+            --color-background: #f4f7f6;
+            --color-card-bg: #ffffff;
+            --color-shadow: rgba(0, 0, 0, 0.1);
+            --color-header-bg: #2A9D8F; /* Verde Menta (Encabezado) */
+            --color-menu-bg: #ff8c00; 
+            --color-menu-hover: #ffa033;
+        }
+
+        /* Aplicamos Poppins al cuerpo y base del documento */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            padding-top: 90px; /* Separación para el header fijo */
+            overflow-x: hidden;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* --- ESTILOS DEL ENCABEZADO FIJO --- */
+        .header {
+            width: 100%;
+            height: 90px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            background-color: var(--color-header-bg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            /* Usamos align-items: center aquí también para centrar el contenido del header */
+            align-items: center; 
+            padding: 0 20px;
+        }
+        .container-header {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        /* **CLAVE** para el centrado vertical del ícono y el logo */
+        .container-header .btn-menu {
+            display: flex;
+            align-items: center; 
+        }
+
+        .container-header .btn-menu label {
+            color: #fff;
+            font-size: 36px;
+            cursor: pointer;
+            margin-right: 15px;
+            /* Aseguramos que la etiqueta no tenga un alto de línea extra */
+            line-height: 1; 
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-family: 'Montserrat Alternates', sans-serif; 
+            font-weight: 600; 
+            font-size: 40px;
+            /* Se eliminó margin-left ya que no hay imagen. Ajustamos el espacio */
+            margin-left: 0; 
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            white-space: nowrap;
+            margin-bottom: 0;
+            line-height: 1;
+        }
+
+        /* Estilos específicos para "EcoAcción" */
+        .logo h1 .eco {
+            color: #ffffff;
+        }
+        .logo h1 .accion {
+            color: #ffff00;
+        }
+
+        /* Se eliminan los estilos del img.logo ya que la eliminamos del HTML */
+        
+        /* --- FIN ESTILOS DEL ENCABEZADO FIJO --- */
+
+
+        /* --- ESTILOS DEL MENÚ LATERAL --- */
+        #btn-menu {
+            display: none;
+        }
+        .container-menu {
+            position: fixed;
+            background: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            transition: all 500ms ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 200;
+        }
+        #btn-menu:checked ~ .container-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        .cont-menu {
+            width: 100%;
+            max-width: 250px;
+            background: var(--color-menu-bg);
+            height: 100vh;
+            position: relative;
+            transition: all 500ms ease;
+            transform: translateX(-100%);
+        }
+        #btn-menu:checked ~ .container-menu .cont-menu {
+            transform: translateX(0%);
+        }
+        .cont-menu nav {
+            transform: translateY(15%);
+        }
+        .cont-menu nav a {
+            font-family: 'Montserrat Alternates', sans-serif;
+            display: block;
+            text-decoration: none;
+            padding: 20px;
+            color: #333;
+            border-left: 5px solid transparent;
+            transition: all 400ms ease;
+        }
+        .cont-menu nav a:hover {
+            border-left: 5px solid #cc7000;
+            background: var(--color-menu-hover);
+        }
+        .cont-menu label {
+            position: absolute;
+            right: 5px;
+            top: 10px;
+            color: #333;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        /* --- FIN ESTILOS MENÚ LATERAL --- */
+
+
+        /* --- Contenido Principal (Tarjetas) --- */
+        .main-title {
+            text-align: center;
+            padding: 40px 20px 0;
+        }
+        .main-title h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            letter-spacing: 1.5px;
+            color: #2A9D8F;
+        }
+        .main-title p {
+            font-size: 1.1em;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+            padding: 0 20px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Estilo de Tarjeta (Card) --- */
+        .card {
+            background-color: var(--color-card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px var(--color-shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--color-secondary);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            color: var(--color-primary);
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+
+        /* --- Estilo del Botón --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 3px 6px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        /* Animación de Entrada */
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* --- ESTILOS DEL BOTÓN FLOTANTE (Naranja, Inferior Izquierda) --- */
+        .floating-btn {
+            /* Posicionamiento fijo en la pantalla */
+            position: fixed;
+            bottom: 25px; /* Separación del fondo */
+            left: 25px;  /* Separación de la izquierda */
+            z-index: 500; /* Asegura que esté por encima de otros elementos */
+            
+            /* Estilos del botón */
+            background-color: #ff8c00; /* Naranja (mismo que --color-menu-bg) */
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%; /* Para que sea circular */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 30px; /* Tamaño de la flecha */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .floating-btn:hover {
+            background-color: #cc7000; /* Naranja un poco más oscuro al pasar el ratón */
+            transform: scale(1.1); /* Efecto ligero de crecimiento */
+        }
+
+        .floating-btn span {
+            line-height: 1; /* Asegura que la flecha esté centrada */
+        }
+        /* --- FIN ESTILOS BOTÓN FLOTANTE --- */
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container-header">
+            <div class="btn-menu">
+                
+                <div class="logo">
+                    <h1><span class="eco">Eco</span><span class="accion">Acción</span></h1>
+                </div>
+            </div>
+            <nav class="menu">
+            </nav>
+        </div>
+    </header>
+    
+    <input type="checkbox" id="btn-menu" />
+    <div class="container-menu">
+        <div class="cont-menu">
+            <nav>
+                <a href="#">Sobre el cambio climatico</a>
+                <a href="#">Acciones para el clima</a>
+                <a href="#">Proyectos y campañas</a>
+                <a href="#">Participa</a>
+                <a href="#">Recursos</a>
+                <a href="#">Sobre nosotros</a>
+            </nav>
+            <label for="btn-menu">✖️</label>
+        </div>
+    </div>
+    
+    <div class="main-title">
+        <h1>🌱 Aliados Ambientales en Hidalgo 🌎</h1>
+        <p>Descubre organizaciones y dependencias del estado de Hidalgo con las que puedes **colaborar o participar**.</p>
+    </div>
+
+    <div class="container">
+        <div class="card-grid">
+
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8fas5Qp6SfU_HP-ou-MFv7JlQtTjoVtvI3Q&s" alt="Logo de SEMARNATH" class="card-image">
+                <div class="card-content">
+                    <h3>SEMARNATH Hidalgo</h3>
+                    <p>
+                        La **Secretaría de Medio Ambiente y Recursos Naturales de Hidalgo** es la dependencia estatal clave para programas de calidad del aire y gestión de recursos.
+                    </p>
+                    <a href="https://s-medioambiente.hidalgo.gob.mx/" target="_blank" class="btn">Sitio Oficial</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://rutasparafortalecer.org/wp-content/uploads/2020/06/logo-baja-resol.jpg" alt="Imagen de trabajo comunitario" class="card-image">
+                <div class="card-content">
+                    <h3>ECOYDES A.C.</h3>
+                    <p>
+                        Organización enfocada en la **investigación, educación ambiental y el desarrollo de proyectos comunitarios** para comunidades sostenibles.
+                    </p>
+                    <a href="http://www.ecoydesac.org/" target="_blank" class="btn">Conoce sus Proyectos</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_mkcyv-1DIGdFByGQDhZGYJgNhIKD62gWv3TdnABzVirqc=s900-c-k-c0x00ffffff-no-rj" alt="Imagen de Reforestación" class="card-image">
+                <div class="card-content">
+                    <h3>Naturalia, A.C.</h3>
+                    <p>
+                        ONG con experiencia nacional que ha trabajado en **reforestación** y conservación de la biodiversidad y fauna silvestre en México.
+                    </p>
+                    <a href="https://www.naturalia.org.mx/" target="_blank" class="btn">Únete a la Causa</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <a href="participa/index.html" class="floating-btn">
+        <span>&larr;</span> 
+    </a>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoAcción - Campañas y Proyectos Ambientales en Hidalgo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/*--- ESTILOS DE HEADER Y MENÚ (TUS ESTILOS ORIGINALES E INALTERADOS) ---*/
+/*Base (tomados de tu referencia)*/
+:root {
+--color-neutral-900: #f0f0f0;
+color-scheme: light dark;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+font-family: system-ui, -apple-system, sans-serif;
+background-color: #f7f7f7; /*Fondo más claro para el cuerpo*/
+color: #333;
+height: 100vh;
+overflow-x: hidden;
+line-height: 1.6;
+}
+a {
+text-decoration: none;
+color: inherit;
+}
+
+/*HEADER (COPIADO EXACTAMENTE DE TU CÓDIGO)*/
+.header {
+width: 100%;
+height: 90px;
+position: fixed;
+top: 0;
+left: 0;
+z-index: 100;
+background-color: #2A9D8F; /*Color de fondo del encabezado*/
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+display: flex;
+align-items: center;
+padding: 0 20px;
+}
+.container {
+width: 100%;
+max-width: 1200px;
+margin: auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.container .btn-menu {
+display: flex;
+align-items: center;
+}
+.container .btn-menu label {
+color: #fff;
+font-size: 36px;
+line-height: 1;
+cursor: pointer;
+margin-right: 15px;
+}
+.logo {
+display: flex;
+align-items: center;
+}
+.logo h1 {
+font-weight: 600;
+font-size: 40px;
+margin-left: 10px;
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+white-space: nowrap;
+margin-bottom: 0;
+line-height: 1;
+}
+.logo h1 .eco {
+color: #ffffff;
+}
+.logo h1 .accion {
+color: #ffff00;
+}
+.logo img {
+height: 60px;
+width: auto;
+margin-right: 10px;
+}
+
+/*MENÚ DESPLEGABLE (COPIADO EXACTAMENTE DE TU CÓDIGO)*/
+#btn-menu {
+display: none;
+}
+.container-menu {
+position: fixed;
+background: rgba(0, 0, 0, 0.5);
+width: 100%;
+height: 100vh;
+top: 0;
+left: 0;
+transition: all 500ms ease;
+opacity: 0;
+visibility: hidden;
+z-index: 200;
+}
+#btn-menu:checked ~ .container-menu {
+opacity: 1;
+visibility: visible;
+}
+.cont-menu {
+width: 100%;
+max-width: 250px;
+background: #ff8c00;
+height: 100vh;
+position: relative;
+transition: all 500ms ease;
+transform: translateX(-100%);
+}
+#btn-menu:checked ~ .container-menu .cont-menu {
+transform: translateX(0%);
+}
+.cont-menu nav {
+transform: translateY(15%);
+}
+.cont-menu nav a {
+display: block;
+text-decoration: none;
+padding: 20px;
+color: #333;
+border-left: 5px solid transparent;
+transition: all 400ms ease;
+}
+.cont-menu nav a:hover {
+border-left: 5px solid #cc7000;
+background: #ffa033;
+}
+.cont-menu label {
+position: absolute;
+right: 5px;
+top: 10px;
+color: #333;
+cursor: pointer;
+font-size: 18px;
+}
+
+/*--- ESTILOS PROFESIONALES Y ANIMACIONES DE CONTENIDO (NUEVOS) ---*/
+#main-content {
+padding-top: 110px; /*Ajuste para el header fijo*/
+min-height: 100vh;
+padding-bottom: 50px;
+}
+
+h2 {
+text-align: center;
+margin-top: 30px;
+margin-bottom: 50px;
+color: #2A9D8F;
+font-size: 2.5em;
+font-weight: 700;
+text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.container-proyectos {
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 20px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 30px;
+}
+
+.proyecto-card {
+background-color: #ffffff;
+border: 1px solid #ddd;
+border-radius: 12px;
+box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+overflow: hidden;
+transition: transform 0.5s ease, box-shadow 0.5s ease;
+display: flex;
+flex-direction: column;
+opacity: 0;
+transform: translateY(20px);
+animation: fadeInSlideUp 0.5s forwards ease-out; /*Animación de aparición*/
+}
+
+/*Animación de aparición escalonada*/
+.proyecto-card:nth-child(1) { animation-delay: 0.1s; }
+.proyecto-card:nth-child(2) { animation-delay: 0.2s; }
+.proyecto-card:nth-child(3) { animation-delay: 0.3s; }
+.proyecto-card:nth-child(4) { animation-delay: 0.4s; }
+.proyecto-card:nth-child(5) { animation-delay: 0.5s; }
+.proyecto-card:nth-child(6) { animation-delay: 0.6s; }
+
+/*Keyframes para la animación de aparición*/
+@keyframes fadeInSlideUp {
+from {
+opacity: 0;
+transform: translateY(40px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.proyecto-card:hover {
+transform: translateY(-10px) scale(1.02);
+box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.proyecto-info {
+padding: 25px;
+display: flex;
+flex-direction: column;
+flex-grow: 1;
+}
+
+.proyecto-card h3 {
+margin-top: 0;
+font-size: 1.6em;
+border-bottom: 2px solid #ddd;
+padding-bottom: 15px;
+margin-bottom: 20px;
+color: #2A9D8F;
+display: flex;
+align-items: center;
+}
+
+.proyecto-card h3 i {
+margin-right: 12px;
+color: #ff8c00; /*Naranja en los iconos*/
+}
+
+.proyecto-card p {
+line-height: 1.7;
+margin-bottom: 15px;
+font-size: 1.05em;
+color: #555;
+}
+
+.proyecto-card a {
+color: #2A9D8F;
+text-decoration: none;
+font-weight: bold;
+display: inline-flex;
+align-items: center;
+margin-top: auto;
+transition: color 0.3s ease;
+}
+
+.proyecto-card a i {
+margin-left: 8px;
+transition: transform 0.3s ease;
+}
+
+.proyecto-card a:hover {
+color: #ff8c00;
+text-decoration: underline;
+}
+
+.proyecto-card a:hover i {
+transform: translateX(5px);
+}
+
+/*--- Apartados de Imagen con Animación ---*/
+.proyecto-imagen {
+width: 100%;
+height: 200px;
+overflow: hidden;
+position: relative;
+background-color: #eee;
+border-bottom: 1px solid #ddd;
+}
+
+.proyecto-imagen img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.6s ease-in-out, filter 0.6s ease-in-out;
+filter: brightness(0.9);
+}
+
+.proyecto-card:hover .proyecto-imagen img {
+transform: scale(1.1);
+filter: brightness(1);
+}
+
+/*--- Media Queries (Adaptadas a tu diseño) ---*/
+@media (max-width: 768px) {
+.header {
+height: 70px;
+padding: 0 15px;
+}
+.logo h1 {
+font-size: 32px;
+}
+.logo img {
+height: 50px;
+}
+.container .btn-menu label {
+font-size: 30px;
+}
+#main-content {
+padding-top: 90px;
+}
+h2 {
+font-size: 2em;
+}
+.container-proyectos {
+grid-template-columns: 1fr;
+padding: 0 15px;
+}
+.proyecto-imagen {
+height: 180px;
+}
+}
+
+@media (max-width: 480px) {
+.logo h1 {
+font-size: 28px;
+}
+.logo img {
+height: 45px;
+}
+.container .btn-menu label {
+font-size: 28px;
+}
+h2 {
+font-size: 1.8em;
+}
+.proyecto-imagen {
+height: 150px;
+}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="container">
+<div class="btn-menu">
+<label for="btn-menu">☰</label>
+<div class="logo">
+<img src="img/logo_pw.png" alt="Logo EcoAcción" />
+<h1><span class="eco">Eco</span><span class="accion">Acción</span></h1>
+</div>
+</div>
+<nav class="menu">
+</nav>
+</div>
+</header>
+
+<input type="checkbox" id="btn-menu" />
+
+<div class="container-menu">
+<div class="cont-menu">
+<nav>
+<a href="Sobre_el_cambio_climatico/index.html">Sobre el cambio climatico</a>
+          <a href="Acciones_por_el_clima.html">Acciones para el clima</a>
+          <a href="proyectos_campañas.html">Proyectos y campañas</a>
+          <a href="participa/index.html">Participa</a>
+          <a href="Recursos/index.html">Recursos</a>
+          <a href="sobre_nosotros.html">Sobre nosotros</a>
+</nav>
+<label for="btn-menu">✖️</label>
+</div>
+</div>
+
+<main id="main-content">
+    <h2>Campañas y Acciones Estatales de Mitigación y Adaptación en Hidalgo 🌿</h2>
+    <div class="container-proyectos">
+
+        <div class="proyecto-card">
+            <div class="proyecto-imagen">
+                <img src="img/Parque-Estatal-Bosque-El-Hiloche-2.jpg" alt="Imagen de Bosque en Hidalgo">
+            </div>
+            <div class="proyecto-info">
+                <h3><i class="fa-solid fa-tree"></i> Conservación Forestal y Servicios Ambientales</h3>
+                <p>Acciones Propuestas: Se promueve la conservación de los ecosistemas forestales y el desarrollo de programas de reforestación con especies nativas, esenciales para la captura de carbono y la protección de las cuencas hídricas.</p>
+                <p>PEACCH Hidalgo: Fortalece la protección de Áreas Naturales Protegidas (ANP) y coordina esfuerzos con organismos como la CONANP y CONAFOR para asegurar el inventario forestal y los modelos de captura de carbono.</p>
+                <a href="https://s-medioambiente.hidalgo.gob.mx/" target="_blank">Ver Programas de Biodiversidad <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="proyecto-card">
+            <div class="proyecto-imagen">
+                <img src="img/acuifero-2.jpeg" alt="Imagen de Captación de Agua de Lluvia">
+            </div>
+            <div class="proyecto-info">
+                <h3><i class="fa-solid fa-droplet"></i> Manejo Hídrico y Adopción de Ecotecnologías</h3>
+                <p>Programas PEACCH: Estrategias de adaptación se centran en el manejo sostenible del agua. Se impulsa la instalación de sistemas de captación de agua de lluvia y saneamiento de aguas grises a nivel vivienda, atendiendo a la población más vulnerable.</p>
+                <p>Mitigación en Viviendas: Promoción de sistemas fotovoltaicos y calentadores solares para reducir el consumo de combustibles fósiles, alineados con el Programa de Tecnologías Amigables con el Medio Ambiente.</p>
+              
+            </div>
+        </div>
+
+        <div class="proyecto-card">
+            <div class="proyecto-imagen">
+                <img src="img/RESTARURAR TIERRA.-2.jpeg" alt="Imagen de Contenedores de Reciclaje">
+            </div>
+            <div class="proyecto-info">
+                <h3><i class="fa-solid fa-recycle"></i> Manejo de Residuos y Economía Circular</h3>
+                <p>Enfoque Municipal: Acciones cruciales en municipios como Pachuca incluyen la optimización del servicio de recolección, la promoción de la separación de residuos desde la fuente y la lucha contra la contaminación por rellenos sanitarios.</p>
+                <p>Mitigación de GEI: La gestión adecuada de los residuos sólidos urbanos y el control de las aguas residuales son subprogramas clave para mitigar las emisiones de Gases de Efecto Invernadero (GEI) generadas por el sector desechos.</p>
+              
+            </div>
+        </div>
+
+        <div class="proyecto-card">
+            <div class="proyecto-imagen">
+                <img src="img/huella.jpg" alt="Imagen de Ciclopista y Transporte Público">
+            </div>
+            <div class="proyecto-info">
+                <h3><i class="fa-solid fa-person-biking"></i> Movilidad Responsable y Calidad del Aire</h3>
+                <p>Campaña SEMOT: La Secretaría de Movilidad y Transporte (SEMOT) promueve la "Movilidad Responsable", priorizando al peatón y al ciclista (jerarquía de movilidad). Se busca la ampliación de ciclopistas y la mejora del transporte público.</p>
+                <p>Mitigación de Emisiones: Se implementan medidas como el Fortalecimiento del Programa de Verificación Vehicular y el apoyo al sector ladrillero con tecnologías limpias para reducir las emisiones contaminantes.</p>
+                
+            </div>
+        </div>
+
+        <div class="proyecto-card">
+            <div class="proyecto-imagen">
+                <img src="img/prod-agricola-hidalgo.jpg" alt="Imagen de Compra de Productos Locales">
+            </div>
+            <div class="proyecto-info">
+                <h3><i class="fa-solid fa-seedling"></i> Consejos Prácticos: ¡Tu Acción Cuenta!</h3>
+                <p>En el Hogar: Adopta prácticas de consumo responsable. Ahorra agua y electricidad. Utiliza el Parque Ecológico Cubitos como centro de acopio para materiales reciclables (electrónicos, papel, cartón).</p>
+                <p>Comunidad: Fomenta la agroecología y la compra de alimentos de temporada para reducir la huella de carbono del transporte. Participa en las jornadas de educación ambiental y campañas de reforestación en tu localidad.</p>
+                
+            </div>
+        </div>
+
+        <div class="proyecto-card">
+            <div class="proyecto-imagen">
+                <img src="img/golpe-de-calor.jpg" alt="Imagen de Personas Aprendiendo">
+            </div>
+            <div class="proyecto-info">
+                <h3><i class="fa-solid fa-hand-holding-heart"></i> Transversalidad y Conciencia Ciudadana</h3>
+                <p>Pilar del PEACCH: La educación, capacitación e investigación ambiental son pilares transversales. El objetivo es generar un cambio profundo en la cultura ambiental de la población y fortalecer la capacidad de respuesta ante los riesgos climáticos.</p>
+                <p>Iniciativas: Difusión de información sobre la calidad del aire, la biodiversidad local (como la Laguna de Tecocomulco) y el fomento de la igualdad de género en la acción climática para atender a poblaciones vulnerables.</p>
+                <a href="https://s-medioambiente.hidalgo.gob.mx/" target="_blank">Consulta la Agenda Ambiental <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="./script.js"></script>
+</body>
+</html>

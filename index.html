@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Menú Lateral con Fondo Animado SVG (Tema Naturaleza)</title>
+    <style>
+      /* --- Estilos base y de fondo SVG (Inicio) --- */
+      /* Variables CSS */
+      :root {
+        --color-neutral-900: #f0f0f0;
+        color-scheme: light dark;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat Alternates", sans-serif;
+      }
+
+      /* CORRECCIÓN: Quitamos height: 100vh para permitir el scroll del body */
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background-color: #ffffff;
+        color: #333;
+        min-height: 100vh; /* Asegura que el body siempre ocupe al menos la ventana */
+        overflow-x: hidden;
+      }
+
+      /* Contenedor principal de las tarjetas */
+      .main-container {
+        /* CORRECCIÓN: Quitamos position: fixed y ajustamos las propiedades de altura/scroll */
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 2em;
+        flex-wrap: wrap;
+        opacity: 1;
+        z-index: -2;
+
+        /* Ajuste para empezar debajo del header fijo */
+        margin-top: 90px;
+        align-content: flex-start; /* Coloca los elementos al inicio */
+        padding-top: 2em;
+        padding-bottom: 2em; /* Separación al final de la página */
+      }
+
+      /* SVG positioning */
+      .svg-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -3;
+      }
+
+      /* Card container */
+      .card-container {
+        padding: 2px;
+        border-radius: 1.5em;
+        position: relative;
+        transform: scale(0.85);
+
+        background: linear-gradient(
+            -30deg,
+            var(--gradient-color),
+            transparent,
+            var(--gradient-color)
+          ),
+          linear-gradient(
+            to bottom,
+            var(--color-neutral-900),
+            var(--color-neutral-900)
+          );
+      }
+
+      .card-container[↖️] {
+        /* Color Orgánico 1 (Tierra/Marrón) */
+        --f: url(#NaturalezaOrgánica); /* Nuevo ID de filtro */
+        --electric-border-color: #8B4513; /* Marrón tierra */
+        --electric-light-color: oklch(from var(--electric-border-color) l c h);
+        --gradient-color: oklch(
+          from var(--electric-border-color) 0.5 calc(c / 1.5) h / 0.6
+        );
+      }
+      .card-container[🎨] {
+        /* Color Orgánico 2 (Planta/Verde) */
+        --f: url(#NaturalezaOrgánica); /* Nuevo ID de filtro */
+        --electric-border-color: #38761D; /* Verde oscuro */
+        --electric-light-color: oklch(from var(--electric-border-color) l c h);
+        --gradient-color: oklch(
+          from var(--electric-border-color) 0.5 calc(c / 1.5) h / 0.6
+        );
+      }
+
+      /* Inner container */
+      .inner-container {
+        position: relative;
+      }
+
+      /* Border layers: Modificamos la animación aquí */
+      .border-outer {
+        border: 2px solid oklch(from var(--electric-border-color) l c h / 0.5);
+        border-radius: 1.5em;
+        padding-right: 0.15em;
+        padding-bottom: 0.15em;
+        /* Aplicamos la animación sutil de movimiento a los bordes */
+        animation: organic-pulse 8s infinite alternate ease-in-out;
+      }
+
+      /* Animación sutil para simular el movimiento de enredaderas/raíces */
+      @keyframes organic-pulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.9;
+        }
+        50% {
+          transform: scale(1.002) translateY(-0.5px);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.005);
+          opacity: 0.9;
+        }
+      }
+
+      .main-card {
+        width: 22rem;
+        aspect-ratio: 7 / 10;
+        border-radius: 1.5em;
+        border: 2px solid var(--electric-border-color);
+        margin-top: -4px;
+        margin-left: -4px;
+        /* Usamos el filtro NaturalezaOrgánica */
+        filter: var(--f);
+        background-color: #f7f7f7;
+      }
+
+      /* Glow effects: Hacemos el brillo más suave y orgánico */
+      .glow-layer-1 {
+        border: 2px solid oklch(from var(--electric-border-color) l c h / 0.5);
+        border-radius: 24px;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        filter: blur(2px); /* Aumentar blur para suavizar */
+      }
+
+      .glow-layer-2 {
+        border: 2px solid var(--electric-light-color);
+        border-radius: 24px;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        filter: blur(8px); /* Aumentar blur para suavizar */
+      }
+
+      /* El resto de estilos se mantiene igual */
+      .overlay-1,
+      .overlay-2 {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 24px;
+        opacity: 0.5;
+        mix-blend-mode: overlay;
+        transform: scale(1.1);
+        filter: blur(16px);
+        background: linear-gradient(
+          -30deg,
+          #ffffff,
+          transparent 30%,
+          transparent 70%,
+          #ffffff
+        );
+      }
+      .overlay-1 {
+        opacity: 0.7;
+      }
+
+      .background-glow {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 24px;
+        filter: blur(32px);
+        transform: scale(1.1);
+        opacity: 0.5;
+        z-index: -1;
+        background: linear-gradient(
+          -30deg,
+          var(--electric-light-color),
+          transparent,
+          var(--electric-border-color)
+        );
+      }
+
+      .content-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .content-top {
+        display: flex;
+        flex-direction: column;
+        padding: 48px;
+        padding-bottom: 16px;
+        height: 100%;
+        justify-content: flex-start;
+      }
+
+      .content-bottom {
+        display: flex;
+        flex-direction: column;
+        padding: 48px;
+        padding-top: 16px;
+      }
+
+      .title {
+        font-size: 1.25em;
+        font-weight: 500;
+        margin-top: 0;
+        color: #333;
+        line-height: 1.5;
+      }
+
+      .description {
+        font-size: 1.1em;
+        opacity: 0.9;
+        color: #555;
+        line-height: 1.4;
+      }
+
+      .divider {
+        margin-top: auto;
+        border: none;
+        height: 1px;
+        background-color: currentColor;
+        opacity: 0.2;
+        mask-image: linear-gradient(to right, transparent, black, transparent);
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          black,
+          transparent
+        );
+      }
+
+      /* --- Estilos del encabezado y logotipo "EcoAcción" --- */
+      @import url("https://fonts.googleapis.com/css?family=Montserrat|Montserrat+Alternates|Poppins&display=swap");
+      .header {
+        width: 100%;
+        height: 90px; /* Aumentar la altura del encabezado para el logo más grande */
+        position: fixed; /* Mantenemos el header fijo */
+        top: 0;
+        left: 0;
+        z-index: 100;
+        background-color: #2A9D8F; /* El color de fondo del encabezado */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+      }
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .container .btn-menu {
+        display: flex;
+        align-items: center;
+      }
+      .container .btn-menu label {
+        color: #fff;
+        font-size: 36px; /* Aumentar el tamaño del ícono de menú */
+        line-height: 1; /* Asegura que el ícono se centre verticalmente */
+        cursor: pointer;
+        margin-right: 15px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+      .logo h1 {
+        font-weight: 600;
+        font-size: 40px; /* **Aumentado el tamaño de la fuente para EcoAcción** */
+        margin-left: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        white-space: nowrap;
+        margin-bottom: 0;
+        line-height: 1; /* Ajustar line-height para un mejor centrado */
+      }
+
+      /* Estilos específicos para "EcoAcción" */
+      .logo h1 .eco {
+        color: #ffffff;
+      }
+      .logo h1 .accion {
+        color: #ffff00;
+      }
+
+      /* Estilos para el nuevo logo de imagen */
+      .logo img {
+        height: 60px; /* **Aumentado el tamaño del logo** */
+        width: auto;
+        margin-right: 10px;
+      }
+
+      .container .menu {
+      }
+
+      /* Menú lateral (Naranja, se mantiene) */
+      #btn-menu {
+        display: none;
+      }
+      .container-menu {
+        position: fixed;
+        background: rgba(0, 0, 0, 0.5);
+        width: 100%;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        transition: all 500ms ease;
+        opacity: 0;
+        visibility: hidden;
+        z-index: 200;
+      }
+      #btn-menu:checked ~ .container-menu {
+        opacity: 1;
+        visibility: visible;
+      }
+      .cont-menu {
+        width: 100%;
+        max-width: 250px;
+        background: #ff8c00;
+        height: 100vh;
+        position: relative;
+        transition: all 500ms ease;
+        transform: translateX(-100%);
+      }
+      #btn-menu:checked ~ .container-menu .cont-menu {
+        transform: translateX(0%);
+      }
+      .cont-menu nav {
+        transform: translateY(15%);
+      }
+      .cont-menu nav a {
+        display: block;
+        text-decoration: none;
+        padding: 20px;
+        color: #333;
+        border-left: 5px solid transparent;
+        transition: all 400ms ease;
+      }
+      .cont-menu nav a:hover {
+        border-left: 5px solid #cc7000;
+        background: #ffa033;
+      }
+      .cont-menu label {
+        position: absolute;
+        right: 5px;
+        top: 10px;
+        color: #333;
+        cursor: pointer;
+        font-size: 18px;
+      }
+
+      /* --- Estilos de la Sección de Galería (Inicio) --- */
+      .gallery-section {
+        width: 85%; /* Se ajusta a los contenedores existentes */
+        max-width: 1200px;
+        margin-top: 50px; /* Separación de las tarjetas */
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.7); /* Fondo semi-transparente para un look orgánico */
+        border-radius: 1.5em;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px); /* Pequeño desenfoque para que flote sobre el SVG */
+      }
+
+      .gallery-title {
+        text-align: center;
+        font-size: 2em;
+        color: #2A9D8F; /* Color principal de EcoAcción */
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .image-gallery {
+        display: grid;
+        /* Cuadrícula de 4 columnas, adaptable a pantallas pequeñas */
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-auto-rows: 200px; /* Altura de fila base */
+        gap: 15px;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, filter 0.3s ease-in-out; /* Animación de sombra y escala */
+        filter: grayscale(80%); /* Empieza con un tono más sobrio */
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 20px rgba(42, 157, 143, 0.5); /* Sombra con color temático */
+        filter: grayscale(0%); /* Se pone a todo color al hacer hover */
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Asegura que la imagen cubra el área sin distorsión */
+        display: block;
+        transition: opacity 0.3s;
+      }
+
+      .gallery-item:hover img {
+        opacity: 0.9;
+      }
+
+      /* Para imágenes más grandes con CSS Grid */
+      .large-w {
+        grid-column: span 2; /* Ocupa 2 columnas */
+      }
+
+      .large-h {
+        grid-row: span 2; /* Ocupa 2 filas */
+      }
+
+      /* Efecto Overlay para el texto */
+      .image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: rgba(42, 157, 143, 0.8); /* Color de fondo del header */
+        color: white;
+        padding: 10px;
+        font-weight: bold;
+        text-align: center;
+        transform: translateY(100%);
+        transition: transform 0.3s ease-out;
+        opacity: 0; /* Empieza invisible */
+      }
+
+      .gallery-item:hover .image-overlay {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* Ajuste para pantallas pequeñas */
+      @media (max-width: 768px) {
+        .image-gallery {
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          grid-auto-rows: 150px;
+        }
+        .large-w,
+        .large-h {
+          grid-column: span 1; /* Desactiva el span en móviles para uniformidad */
+          grid-row: span 1;
+        }
+        .gallery-section {
+          width: 95%;
+        }
+      }
+      /* --- Estilos de la Sección de Galería (Fin) --- */
+    </style>
+  </head>
+  <body>
+    <svg class="svg-container">
+      <defs>
+        <filter
+          id="NaturalezaOrgánica"
+          colorInterpolationFilters="sRGB"
+          x="-20%"
+          y="-20%"
+          width="140%"
+          height="140%"
+        >
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="0.01 0.005"
+            numOctaves="3"
+            result="noise"
+            seed="42"
+          >
+            <animate
+              attributeName="baseFrequency"
+              values="0.01 0.005; 0.015 0.008; 0.01 0.005"
+              dur="15s"
+              repeatCount="indefinite"
+              calcMode="linear"
+            />
+          </feTurbulence>
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="10"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+
+        <filter id="🌀↖️"><feTurbulence /></filter>
+        <filter id="🌀🎨"><feTurbulence /></filter>
+      </defs>
+    </svg>
+
+    <main class="main-container">
+      <div ↖️ class="card-container">
+        <div class="inner-container">
+          <div class="border-outer">
+            <div ↖️ class="main-card"></div>
+          </div>
+          <div class="glow-layer-1"></div>
+          <div class="glow-layer-2"></div>
+        </div>
+        <div class="overlay-1"></div>
+        <div class="overlay-2"></div>
+        <div class="background-glow"></div>
+        <div class="content-container">
+          <div class="content-top">
+            <p class="title">
+              Bienvenido a EcoAcción, un espacio dedicado a informar, inspirar
+              y movilizar a las personas hacia un cambio positivo por el planeta.
+            </p>
+          </div>
+          <hr class="divider" />
+          <div class="content-bottom">
+            <p class="description">
+              Únete a nuestra causa hoy mismo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div 🎨 class="card-container">
+        <div class="inner-container">
+          <div class="border-outer">
+            <div class="main-card"></div>
+          </div>
+          <div class="glow-layer-1"></div>
+          <div class="glow-layer-2"></div>
+        </div>
+        <div class="overlay-1"></div>
+        <div class="overlay-2"></div>
+        <div class="background-glow"></div>
+        <div class="content-container">
+          <div class="content-top">
+            <p class="title">
+              “Cada acción cuenta, apagar una luz, plantar un árbol, usar menos
+              plástico o compartir información puede marcar la diferencia.” ¡Tu
+              compromiso importa!
+            </p>
+          </div>
+          <hr class="divider" />
+          <div class="content-bottom">
+            <p class="description">
+              Cuidar el planeta comienza contigo 🌱
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="gallery-section">
+        <h2 class="gallery-title">Nuestra Misión en Imágenes</h2>
+        <div class="image-gallery">
+          <div class="gallery-item">
+            <img src="https://media.istockphoto.com/id/1032034630/es/foto/grupo-de-personas-plantando-%C3%A1rboles-en-el-parque.jpg?s=170667a&w=0&k=20&c=LvsgA-FZNlq69HRkFEN1rINAuI-LBBGvpUW7Hcxoe6s=" alt="Persona plantando un árbol" loading="lazy" />
+            <div class="image-overlay">Sustentabilidad</div>
+          </div>
+
+          <div class="gallery-item large-h">
+            <img src="img/3r.jpg" alt="Contenedores de reciclaje con iconos" loading="lazy" />
+            <div class="image-overlay">Reciclaje</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="img/BOSQUE.jpg" alt="Cascada en bosque tropical" loading="lazy" />
+            <div class="image-overlay">Naturaleza</div>
+          </div>
+
+          <div class="gallery-item large-w">
+            <img src="img/RESTARURAR TIERRA.-2.jpeg" alt="Voluntarios limpiando una playa" loading="lazy" />
+            <div class="image-overlay">Comunidades</div>
+          </div>
+          
+          <div class="gallery-item">
+            <img src="https://www.portalambiental.com.mx/sites/default/files/styles/full_content/public/media/image/2021/09/energia_eolica_2.jpeg?itok=JRMxNnb9" alt="Paneles solares en un campo" loading="lazy" />
+            <div class="image-overlay">Energía Limpia</div>
+          </div>
+
+        </div>
+      </div>
+      </main>
+
+    <header class="header">
+      <div class="container">
+        <div class="btn-menu">
+          <label for="btn-menu">☰</label>
+          <div class="logo">
+            <img src="img/logo_pw.png" alt="Logo EcoAcción" />
+            <h1><span class="eco">Eco</span><span class="accion">Acción</span></h1>
+          </div>
+        </div>
+        <nav class="menu">
+          </nav>
+      </div>
+    </header>
+    <input type="checkbox" id="btn-menu" />
+    <div class="container-menu">
+      <div class="cont-menu">
+        <nav>
+          <a href="Sobre_el_cambio_climatico/index.html">Sobre el cambio climatico</a>
+          <a href="Acciones_por_el_clima.html">Acciones para el clima</a>
+          <a href="proyectos_campañas.html">Proyectos y campañas</a>
+          <a href="participa/index.html">Participa</a>
+          <a href="Recursos/index.html">Recursos</a>
+          <a href="sobre_nosotros.html">Sobre nosotros</a>
+        </nav>
+        <label for="btn-menu">✖️</label>
+      </div>
+    </div>
+  </body>
+</html>

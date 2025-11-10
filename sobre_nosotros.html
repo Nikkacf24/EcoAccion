@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoAcción - Perfiles y Equipo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+/* ------------------------------------------------------------------- */
+/* VARIABLES Y ESTILOS BASE */
+/* ------------------------------------------------------------------- */
+
+:root {
+--text-color: #333;
+--light-text-color: #f0f0f0;
+--card-gradient-start: #ff8c00; /* Naranja del menú */
+--card-gradient-end: #2A9D8F; /* Verde del header */
+--gap-size: 30px;
+/* Colores de EcoAcción */
+--ecoaccion-header: #2A9D8F;
+--ecoaccion-menu: #ff8c00;
+--ecoaccion-text: #ffff00;
+}
+
+/* Ajuste clave: Permitir que el body se desplace y aplicar el fondo *BLANCO/SUAVE* */
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+margin: 0;
+min-height: 100vh;
+/* Fondo blanco muy suave - REEMPLAZANDO EL GRADIENTE ANIMADO */
+background-color: #f8f8f8;
+}
+
+/* Contenido principal para dejar espacio al header fijo */
+#main-content {
+padding-top: 120px; /* Espacio para el header de 90px + margen */
+padding-bottom: var(--gap-size);
+display: flex;
+justify-content: center;
+}
+
+/* ------------------------------------------------------------------- */
+/* ESTILOS DEL HEADER Y MENÚ */
+/* ------------------------------------------------------------------- */
+
+.header {
+width: 100%;
+height: 90px;
+position: fixed;
+top: 0;
+left: 0;
+z-index: 999;
+background-color: var(--ecoaccion-header);
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+display: flex;
+align-items: center;
+padding: 0 20px;
+}
+.header .container {
+width: 100%;
+max-width: 1200px;
+margin: auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.container .btn-menu {
+display: flex;
+align-items: center;
+}
+.container .btn-menu label {
+color: #fff;
+font-size: 36px;
+line-height: 1;
+cursor: pointer;
+margin-right: 15px;
+}
+
+.logo {
+display: flex;
+align-items: center; /* CLAVE para la alineación vertical */
+}
+.logo h1 {
+font-weight: 600;
+font-size: 40px;
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+white-space: nowrap;
+margin: 0 0 0 10px;
+line-height: 1;
+}
+
+.logo h1 .eco {
+color: #ffffff;
+}
+.logo h1 .accion {
+color: var(--ecoaccion-text);
+}
+.logo img {
+height: 60px;
+width: auto;
+margin-right: 10px;
+}
+
+/* MENÚ DESPLEGABLE */
+#btn-menu {
+display: none;
+}
+.container-menu {
+position: fixed;
+background: rgba(0, 0, 0, 0.5);
+width: 100%;
+height: 100vh;
+top: 0;
+left: 0;
+transition: all 500ms ease;
+opacity: 0;
+visibility: hidden;
+z-index: 1000;
+}
+#btn-menu:checked ~ .container-menu {
+opacity: 1;
+visibility: visible;
+}
+.cont-menu {
+width: 100%;
+max-width: 250px;
+background: var(--ecoaccion-menu);
+height: 100vh;
+position: relative;
+transition: all 500ms ease;
+transform: translateX(-100%);
+}
+#btn-menu:checked ~ .container-menu .cont-menu {
+transform: translateX(0%);
+}
+.cont-menu nav {
+transform: translateY(15%);
+}
+.cont-menu nav a {
+display: block;
+text-decoration: none;
+padding: 20px;
+color: var(--text-color);
+border-left: 5px solid transparent;
+transition: all 400ms ease;
+}
+.cont-menu nav a:hover {
+border-left: 5px solid #cc7000;
+background: #ffa033;
+}
+.cont-menu label {
+position: absolute;
+right: 5px;
+top: 10px;
+color: var(--text-color);
+cursor: pointer;
+font-size: 18px;
+}
+
+/* ------------------------------------------------------------------- */
+/* ESTILOS DE LA REJILLA DE TARJETAS */
+/* ------------------------------------------------------------------- */
+
+.card-grid {
+display: grid;
+grid-template-columns: repeat(3, 320px);
+gap: var(--gap-size);
+max-width: calc(3 * 320px + 2 * var(--gap-size));
+z-index: 10;
+}
+
+.centered-row {
+grid-column: 1 / -1;
+display: flex;
+justify-content: center;
+gap: var(--gap-size);
+}
+
+@media (max-width: 1090px) {
+.card-grid {
+grid-template-columns: 1fr;
+max-width: 320px;
+}
+.centered-row {
+grid-column: auto;
+flex-direction: column;
+align-items: center;
+gap: 0;
+}
+}
+
+/* Estilos de la Tarjeta Individual */
+.card-container {
+width: 320px;
+background-color: white;
+border-radius: 20px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+overflow: hidden;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+margin-bottom: var(--gap-size);
+}
+
+.card-container:hover {
+transform: translateY(-5px);
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Header de la tarjeta con colores de EcoAcción */
+.card-header {
+background: linear-gradient(135deg, var(--card-gradient-start) 0%, var(--card-gradient-end) 100%); /* Degradado Naranja a Verde */
+padding: 30px 20px 20px 20px;
+display: flex;
+align-items: center;
+}
+
+.profile-img-box {
+position: relative;
+width: 80px;
+height: 80px;
+border-radius: 50%;
+margin-right: 15px;
+box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.3);
+transition: box-shadow 0.3s ease;
+}
+
+/* Borde de la imagen de perfil al hover con color del header EcoAcción */
+.card-container:hover .profile-img-box {
+box-shadow: 0 0 0 5px var(--ecoaccion-header);
+}
+
+.profile-img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 50%;
+display: block;
+border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.info h1 {
+font-size: 1.6em;
+color: var(--light-text-color);
+margin: 0;
+font-weight: 700;
+}
+
+.info .role {
+font-size: 0.9em;
+color: var(--light-text-color);
+opacity: 0.8;
+margin: 0;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.contact-section {
+padding: 20px;
+}
+
+.contact-section h2 {
+font-size: 0.75em;
+color: var(--text-color);
+opacity: 0.6;
+margin-bottom: 20px;
+text-transform: uppercase;
+letter-spacing: 1px;
+font-weight: 600;
+}
+
+/* Contenedor de cada línea de contacto (usando GRID) */
+.contact-item {
+display: grid;
+grid-template-columns: 20px 1fr;
+gap: 15px;
+align-items: center;
+margin-bottom: 18px;
+padding-left: 15px;
+position: relative;
+}
+
+/* Barra lateral de contacto con color del header EcoAcción al hover */
+.contact-item::before {
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+bottom: 0;
+width: 3px;
+background-color: #e0e0e0;
+border-radius: 3px;
+transition: background-color 0.3s ease;
+}
+
+.contact-item:hover::before {
+background-color: var(--ecoaccion-header); /* Verde del header al pasar el ratón */
+}
+
+/* Icono de contacto con color del header EcoAcción al hover */
+.contact-item i {
+font-size: 1.1em;
+color: #888;
+transition: color 0.3s ease;
+}
+
+.contact-item:hover i {
+color: var(--ecoaccion-header); /* Verde del header al pasar el ratón */
+}
+
+.contact-item p {
+margin: 0;
+line-height: 1.4;
+color: var(--text-color);
+transition: color 0.3s ease;
+}
+
+.contact-item:hover p {
+color: #000;
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="container">
+<div class="btn-menu">
+<label for="btn-menu">☰</label>
+<div class="logo">
+<img src="img/logo_pw.png" alt="Logo EcoAcción" />
+<h1><span class="eco">Eco</span><span class="accion">Acción</span></h1>
+</div>
+</div>
+<nav class="menu"></nav>
+</div>
+</header>
+
+<input type="checkbox" id="btn-menu" />
+<div class="container-menu">
+<div class="cont-menu">
+<nav>
+<a href="Sobre_el_cambio_climatico/index.html">Sobre el cambio climatico</a>
+          <a href="Acciones_por_el_clima.html">Acciones para el clima</a>
+          <a href="proyectos_campañas.html">Proyectos y campañas</a>
+          <a href="participa/index.html">Participa</a>
+          <a href="Recursos/index.html">Recursos</a>
+          <a href="sobre_nosotros.html">Sobre nosotros</a>
+</nav>
+<label for="btn-menu">✖️</label>
+</div>
+</div>
+
+<main id="main-content">
+<div class="card-grid">
+<h1 style="grid-column: 1 / -1; text-align: center; color: var(--text-color); margin-bottom: 40px; text-shadow: none;">
+Nuestro Equipo de Acción Climática
+</h1>
+
+<div class="card-container">
+<div class="card-header">
+<div class="profile-img-box">
+<img src="img/Oscar.jpeg"  class="profile-img">
+</div>
+<div class="info">
+<h1>Oscar Navarrete</h1>
+<p class="role">Desarrollador</p> </div>
+</div>
+<div class="contact-section">
+<h2>CONTACTO</h2> <div class="contact-item">
+<i class="fas fa-phone"></i>
+<p>771 355 5708</p>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<p>na502609@gmail.com</p>
+</div>
+</div>
+</div>
+
+<div class="card-container">
+<div class="card-header">
+<div class="profile-img-box">
+<img src="img/Are.jpeg"  class="profile-img">
+</div>
+<div class="info">
+<h1>Aremi Aguilar</h1>
+<p class="role">Investigadora</p> </div>
+</div>
+<div class="contact-section">
+<h2>CONTACTO</h2> <div class="contact-item">
+<i class="fas fa-phone"></i>
+<p>775 101 1501</p>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<p>ag</p>
+</div>
+</div>
+</div>
+
+<div class="card-container">
+<div class="card-header">
+<div class="profile-img-box">
+<img src="img/Chow.jpeg"  class="profile-img">
+</div>
+<div class="info">
+<h1>Nicole Chow-Flores</h1>
+<p class="role">Investigadora</p> </div>
+</div>
+<div class="contact-section">
+<h2>CONTACTO</h2> <div class="contact-item">
+<i class="fas fa-phone"></i>
+<p>1 56 4754 0060</p>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<p>Ch441475@uaeh.edu.mx</p>
+</div>
+</div>
+</div>
+
+<div class="centered-row">
+
+<div class="card-container">
+<div class="card-header">
+<div class="profile-img-box">
+<img src="img/Jorge.jpeg"  class="profile-img">
+</div>
+<div class="info">
+<h1>Jorge Cordero</h1>
+<p class="role">Investigador</p> </div>
+</div>
+<div class="contact-section">
+<h2>CONTACTO</h2> <div class="contact-item">
+<i class="fas fa-phone"></i>
+<p>775 154 5487</p>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<p>e.johnson@data.co.uk</p>
+</div>
+</div>
+</div>
+
+<div class="card-container">
+<div class="card-header">
+<div class="profile-img-box">
+<img src="img/val.jpeg" class="profile-img">
+</div>
+<div class="info">
+<h1>Valeria Garrido</h1>
+<p class="role">Desarrolladora</p> </div>
+</div>
+<div class="contact-section">
+<h2>CONTACTO</h2> <div class="contact-item">
+<i class="fas fa-phone"></i>
+<p>1 791 110 3205</p>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<p>ga446677@uaeh.edu.mx</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</main>
+
+</body>
+</html>
